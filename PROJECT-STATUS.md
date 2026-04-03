@@ -1,5 +1,3 @@
-# PROJECT-STATUS.md
-
-stage: review
+stage: forged
 tests: yes
 packaging: yes

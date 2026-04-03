@@ -1,0 +1,40 @@
+version: "3.8"
+
+# ntfy — Alertes internes homelab
+# Usage: docker compose -f ntfy-docker-compose.yml up -d
+# Interface web: http://localhost:8080
+# Topics: alerts-health, alerts-security, alerts-backup, alerts-deploy
+
+services:
+  ntfy:
+    image: binwiederhier/ntfy
+    container_name: ntfy
+    command:
+      - serve
+    environment:
+      - NTFY_BASE_URL=http://100.120.123.110:8085
+      - NTFY_UPSTREAM_BASE_URL=https://ntfy.sh
+      - NTFY_AUTH_FILE=/var/lib/ntfy/user.db
+      - NTFY_AUTH_DEFAULT_ACCESS=deny-all
+      - NTFY_BEHIND_PROXY=false
+      - NTFY_LOG_LEVEL=info
+    volumes:
+      - ntfy-cache:/var/cache/ntfy
+      - ntfy-data:/var/lib/ntfy
+      - ./ntfy-server.yml:/etc/ntfy/server.yml:ro
+    ports:
+      - "8085:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --tries=1 http://localhost:80/v1/health -O - | grep -q 'ok'"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  ntfy-cache:
+  ntfy-data:
+
+networks:
+  default:
+    name: ntfy-net

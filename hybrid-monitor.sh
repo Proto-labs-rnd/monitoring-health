@@ -1,6 +1,8 @@
 #!/bin/bash
 
-# Hybrid Monitor - Combines Ollama + Fallback for 24/7 monitoring
+# hybrid-monitor.sh — Combined hybrid monitoring with Ollama + fallback provider switching
+# Hybrid monitoring: uses Ollama as primary, transparently falls back to alternative provider.
+# Unlike single-provider monitors, this combines BOTH providers for resilient 24/7 coverage.
 # Usage: ./hybrid-monitor.sh [--duration MINUTES] [--test]
 
 set -e

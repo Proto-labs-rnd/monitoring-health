@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Models Observatory - Benchmark LLM models for the homelab
+# Benchmark LLM models for the homelab
 # Tests local (Ollama) and remote (OpenClaw, NVIDIA, GLM) models
 #
 

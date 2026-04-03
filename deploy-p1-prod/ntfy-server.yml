@@ -1,0 +1,13 @@
+# ntfy server config — homelab prod
+base-url: "http://100.120.123.110:8085"
+listen-http: ":80"
+cache-file: "/var/cache/ntfy/cache.db"
+auth-file: "/var/lib/ntfy/user.db"
+auth-default-access: "deny-all"
+log-level: "info"
+
+# Topics homelab
+# alerts-health   : health-checks quotidiens (disk, temp, containers)
+# alerts-security : Trivy, CVE, anomalies sécurité
+# alerts-backup   : restic backup completion/failure
+# alerts-deploy   : n8n deploy-on-push events

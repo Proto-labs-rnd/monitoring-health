@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-Ollama Health Monitor - Auto restart and fallback system
-Monitors Ollama service and switches to fallback if unavailable
-"""
+"""Auto restart and fallback system Monitors Ollama service and switches to fallback if unavailable"""
 
 import requests
 import subprocess

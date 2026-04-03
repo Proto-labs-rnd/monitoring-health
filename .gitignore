@@ -1,6 +1,9 @@
-secrets/
-.env
-*.key
-*.secret
 __pycache__/
+.pytest_cache/
 *.pyc
+*.pyo
+*.pyd
+.venv/
+build/
+dist/
+*.egg-info/

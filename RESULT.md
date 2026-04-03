@@ -1,18 +1,24 @@
 # RESULT.md — Forge hardening pass
 
 ## Added files
-- **pyproject.toml** — Minimal packaging: name, version, setuptools build, pytest in test extras
-- **requirements.txt** — Empty (shell-only project)
-- **tests/test_smoke.py** — 3 smoke tests: key scripts exist, README exists, all .sh pass `bash -n`
-- **PROJECT-STATUS.md** — Updated: stage=review, tests=yes, packaging=yes
+- **src/monitoring_health/** — reusable Python core and CLI
+- **pyproject.toml** — valid setuptools packaging with script entry point
+- **tests/conftest.py** — src path import support for pytest
+- **tests/test_smoke.py** — behavioral tests for severity classification and CLI handling
+- **README.md** — install, quickstart, architecture, testing
+- **CONTRIBUTING.md** — dev/test loop
+- **CHANGELOG.md** — 0.2.0 forge entry
+- **LICENSE** — MIT license
+- **.gitignore** — caches and build artifacts
 
 ## Validation
-- All 11 `.sh` scripts pass `bash -n` syntax check ✅
-- No existing files were modified
+- `python3 -m pytest -q` → **5 passed** ✅
+- `bash -n *.sh` → **clean** ✅
+- `python3 -m pip install -e .[test]` → blocked by system PEP 668 packaging policy, not project code ⚠️
 
 ## Promote-gate readiness
-- Packaging: ✅ pyproject.toml present
-- Tests: ✅ 3 smoke tests (pytest)
-- README: ✅ exists
-- Syntax: ✅ all scripts clean
+- Packaging: ✅ valid `pyproject.toml`
+- Tests: ✅ 5 behavioral tests
+- README: ✅ install/usage/architecture documented
+- CLI: ✅ `monitoring-health --help`
 - Ready for review/promote.

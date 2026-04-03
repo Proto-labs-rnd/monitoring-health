@@ -1,5 +1,5 @@
 #!/bin/bash
-# security-check-trivy.sh
+# Check Trivy installation for compromised versions
 # Vérifie que Trivy n'est pas installé ou n'utilise pas une version compromise
 # Usage: ./tools/security-check-trivy.sh [--verbose]
 

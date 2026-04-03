@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Models Observatory v2 - Catalogue des modèles agentic avec métadonnées enrichies
+# Catalogue des modèles agentic avec métadonnées enrichies
 # Supporte Cloud, Local, Hybrid avec coûts, latences, et cas d'usage
 #
 
